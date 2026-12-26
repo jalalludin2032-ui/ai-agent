@@ -41,10 +41,10 @@ def route(question: str):
     if re.fullmatch(r"[0-9+\-*/(). %^]+", q):
         return tools.calculator(q), "Calculator Tool"
 
-    # 3. Currency
-    m = re.search(r"convert\s+([0-9.]+)\s+([a-zA-Z]{3})\s+to\s+([a-zA-Z]{3})", q)
+    # 3. Currency (supports "$100 to euro", "convert 100 USD to EUR")
+    m = re.search(r"(?:convert\s+)?\$?([0-9.]+)\s*(?:usd|dollars?)?\s*(?:to|in|into)\s*([a-z]{3})", q)
     if m:
-        return tools.convert_currency(float(m.group(1)), m.group(2), m.group(3)), "Currency Tool"
+        return tools.convert_currency(float(m.group(1)), "USD", m.group(2)), "Currency Tool"
 
     # 4. Dictionary
     m = re.search(r"define\s+([a-zA-Z]+)", q)
@@ -57,7 +57,7 @@ def route(question: str):
         return tools.wikipedia_summary(m.group(1)), "Wikipedia Tool"
 
     # 6. Country
-    m = re.search(r"(?:country|population of|capital of)\s+(.+)", q)
+    m = re.search(r"(?:population of|capital of|country)\s+(.+)", q)
     if m:
         return tools.country_info(m.group(1)), "Country Tool"
 
@@ -70,7 +70,7 @@ def route(question: str):
         return tools.get_advice(), "Advice Tool"
 
     # 9. Cat fact
-    if "cat fact" in q or "cat" in q and "fact" in q:
+    if "cat fact" in q or ("cat" in q and "fact" in q):
         return tools.get_cat_fact(), "Cat Fact Tool"
 
     # 10. Art
@@ -79,7 +79,7 @@ def route(question: str):
         topic = m.group(1) if m else "sunflowers"
         return tools.search_art(topic), "Museum Art Tool"
 
-    # 11. FAQ fallback (semantic search)
+    # 11. FAQ fallback
     answer, conf = faq_search(question)
     return answer, f"FAQ Search (confidence {conf})"
 
