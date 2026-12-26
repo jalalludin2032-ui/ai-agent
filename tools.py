@@ -108,11 +108,18 @@ def wikipedia_summary(topic: str):
 def country_info(country: str):
     try:
         country = country.strip().title()
+        # Try fullText first
         res = requests.get(
-            f"https://restcountries.com/v3.1/name/{country}",
+            f"https://restcountries.com/v3.1/name/{country}?fullText=true",
             headers=HEADERS,
             timeout=10
         )
+        if res.status_code != 200:
+            res = requests.get(
+                f"https://restcountries.com/v3.1/name/{country}",
+                headers=HEADERS,
+                timeout=10
+            )
         res.raise_for_status()
         data = res.json()
         if isinstance(data, list) and data:
@@ -130,8 +137,10 @@ def country_info(country: str):
 # ---------- 7. JOKES / ADVICE / CAT FACTS ----------
 def get_joke():
     try:
+        # Safe categories only (no dark/racist/sexist jokes)
+        categories = ["Programming", "Misc", "Pun", "Spooky", "Christmas"]
         res = requests.get(
-            "https://v2.jokeapi.dev/joke/Any?type=twopart",
+            "https://v2.jokeapi.dev/joke/" + ",".join(categories) + "?type=twopart&blacklistFlags=religious,racist,sexist,explicit",
             headers=HEADERS,
             timeout=10
         )
@@ -142,7 +151,6 @@ def get_joke():
         return data.get("joke", "No joke found.")
     except Exception as e:
         return f"Joke error: {e}"
-
 def get_advice():
     try:
         res = requests.get(
