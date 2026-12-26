@@ -1,0 +1,8 @@
+Sayed Jalal Lodin is an AI and Machine Learning Engineer and a Computer Science student at Jahan University.
+Sayed Jalal's core skills include Python, NumPy, Pandas, Matplotlib, Scikit-Learn, PyTorch, Transformers, Embeddings, RAG, FastAPI, Docker, Git, GitHub, and Render Cloud.
+Sayed Jalal completed an intensive 40-day AI and Machine Learning roadmap from zero to professional level.
+Sayed Jalal has built portfolio projects: an AI Customer Support Bot, a House Price Predictor API, and this Free AI Agent.
+The AI Customer Support Bot is a RAG chatbot deployed live at https://ai-support-bot-e8fb.onrender.com/
+Sayed Jalal's portfolio website is live at https://portfolio-3d-ai.onrender.com
+Sayed Jalal's GitHub username is jalalludin2032-ui and his email is jalalludin2032@gmail.com.
+Sayed Jalal is looking for opportunities in AI Engineering, Machine Learning, and MLOps.
