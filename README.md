@@ -1,5 +1,7 @@
 # 🤖 Free AI Agent
 
+**🚀 Live Demo:** https://ai-agent-cnzw.onrender.com
+
 A free, open-source AI Agent with no API keys required. It routes your question to the right tool (Weather, Calculator, Currency, Dictionary, Wikipedia, Country Info, Jokes, Advice, Cat Facts, Museum Art) or falls back to FAQ semantic search. Includes a chat UI with **voice input** and **voice output** built into the browser.
 
 ## ✨ Features
@@ -10,11 +12,11 @@ A free, open-source AI Agent with no API keys required. It routes your question 
   - Dictionary (Free Dictionary API)
   - Wikipedia Search
   - Country Info (REST Countries)
-  - Jokes (Official Joke API)
+  - Jokes (Safe: Programming & Pun only)
   - Advice (Advice Slip)
   - Cat Facts (Cat Facts API)
   - Museum Art (Art Institute of Chicago)
-- **FAQ Semantic Search:** Uses local embeddings (`BAAI/bge-small-en-v1.5`) + cosine similarity
+- **FAQ Semantic Search:** Local embeddings (`BAAI/bge-small-en-v1.5`) + cosine similarity
 - **Voice Input 🎤:** Browser Speech Recognition (Chrome / Edge / Safari)
 - **Voice Output 🔊:** Browser Speech Synthesis (toggle on/off)
 - **FastAPI Backend**
